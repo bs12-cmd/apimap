@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="OpenStreetMap에서 장소를 검색하고 두 지점 사이의 거리를 계산해 보세요."
+    />
+    <title>거리 계산기 | Mapapi</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="page-header">
+        <div class="brand-mark" aria-hidden="true">↗</div>
+        <p class="eyebrow">OPENSTREETMAP DISTANCE</p>
+        <h1>두 장소 사이의 거리</h1>
+        <p class="intro">
+          실제 장소를 검색하고 두 지점 사이의 직선거리를 확인하세요.
+        </p>
+      </header>
+
+      <section class="search-panel" aria-label="거리 계산">
+        <div class="location-field" id="origin-field">
+          <label for="origin-input">
+            <span class="step-number">1</span>
+            출발지
+          </label>
+          <div class="search-row">
+            <input
+              id="origin-input"
+              type="search"
+              placeholder="예: 서울역"
+              autocomplete="off"
+              maxlength="200"
+            />
+            <button class="search-button" id="origin-search" type="button">
+              장소 검색
+            </button>
+          </div>
+          <p class="field-status" id="origin-status" aria-live="polite"></p>
+          <ul class="search-results" id="origin-results" aria-label="출발지 검색 결과"></ul>
+          <p class="selected-place" id="origin-selected"></p>
+        </div>
+
+        <div class="route-divider" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </div>
+
+        <div class="location-field" id="destination-field">
+          <label for="destination-input">
+            <span class="step-number">2</span>
+            도착지
+          </label>
+          <div class="search-row">
+            <input
+              id="destination-input"
+              type="search"
+              placeholder="예: 부산역"
+              autocomplete="off"
+              maxlength="200"
+            />
+            <button class="search-button" id="destination-search" type="button">
+              장소 검색
+            </button>
+          </div>
+          <p class="field-status" id="destination-status" aria-live="polite"></p>
+          <ul
+            class="search-results"
+            id="destination-results"
+            aria-label="도착지 검색 결과"
+          ></ul>
+          <p class="selected-place" id="destination-selected"></p>
+        </div>
+      </section>
+
+      <section class="distance-card" id="distance-card" aria-live="polite" hidden>
+        <p class="distance-label">두 지점 사이의 직선거리</p>
+        <p class="distance-value" id="distance-value"></p>
+        <a
+          class="map-link"
+          id="map-link"
+          href="https://www.openstreetmap.org/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          지도에서 보기
+          <span aria-hidden="true">↗</span>
+        </a>
+        <p class="distance-note">
+          거리는 두 장소의 좌표를 기준으로 계산됩니다. 지도에서 보기는 OSM 길찾기를 엽니다.
+        </p>
+      </section>
+
+      <footer>
+        장소 검색 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>
+        기여자
+      </footer>
+    </main>
+  </body>
+</html>
